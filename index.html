@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PharmaTrack Pro | Enterprise Batch & QC Analytics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Enterprise Navbar -->
+  <header class="navbar">
+    <div class="nav-content">
+      <div>
+        <h1>PharmaTrack Pro <span class="tag">GMP & QC Portal</span></h1>
+        <p>Real-Time Batch Lifecycle, Expiry Monitoring & Audit Trail System</p>
+      </div>
+      <button type="button" id="resetDemoBtn" class="btn-outline">Reset Demo Data</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- KPI Summary Cards -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Active Batches</h3>
+        <p id="total-count">0</p>
+        <span class="sub-text">Across all manufacturing units</span>
+      </div>
+      <div class="stat-card approved">
+        <h3>QC Approved (Released)</h3>
+        <p id="approved-count">0</p>
+        <span class="sub-text">Ready for market dispatch</span>
+      </div>
+      <div class="stat-card quarantine">
+        <h3>In Quarantine (Testing)</h3>
+        <p id="quarantine-count">0</p>
+        <span class="sub-text">Pending lab clearance</span>
+      </div>
+      <div class="stat-card warning">
+        <h3>Critical Alerts / Rejected</h3>
+        <p id="alert-count">0</p>
+        <span class="sub-text">Near expiry (&le;30d) or Hold</span>
+      </div>
+    </section>
+
+    <!-- Analytics Chart + Add Batch Form Grid -->
+    <section class="dashboard-split">
+      
+      <!-- Add Batch Form -->
+      <div class="card">
+        <h2>Register New Manufacturing Batch</h2>
+        <form id="batch-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="batchId">Batch Number *</label>
+              <input type="text" id="batchId" placeholder="e.g., VIZ-2026-08" required>
+            </div>
+            <div class="form-group">
+              <label for="medName">Medicine / API Name *</label>
+              <input type="text" id="medName" placeholder="e.g., Atorvastatin 20mg" required>
+            </div>
+            <div class="form-group">
+              <label for="plantUnit">Manufacturing Unit *</label>
+              <select id="plantUnit" required>
+                <option value="Visakhapatnam Unit-I">Visakhapatnam Unit-I</option>
+                <option value="Hyderabad Formulation">Hyderabad Formulation</option>
+                <option value="Pydibimavaram API">Pydibimavaram API</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="batchQty">Batch Size (Units) *</label>
+              <input type="number" id="batchQty" placeholder="e.g., 50000" min="100" required>
+            </div>
+            <div class="form-group">
+              <label for="mfgDate">Mfg Date *</label>
+              <input type="date" id="mfgDate" required>
+            </div>
+            <div class="form-group">
+              <label for="expDate">Expiry Date *</label>
+              <input type="date" id="expDate" required>
+            </div>
+            <div class="form-group">
+              <label for="qcStatus">Initial QC Status *</label>
+              <select id="qcStatus" required>
+                <option value="Quarantine">Quarantine (Testing)</option>
+                <option value="Approved">Approved (Released)</option>
+                <option value="Rejected">Rejected (Hold)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">+ Log Batch into Database</button>
+        </form>
+      </div>
+
+      <!-- Live Data Analytics Chart -->
+      <div class="card chart-card">
+        <h2>QC Status Analytics</h2>
+        <p class="chart-subtitle">Live distribution of batch quality clearance</p>
+        <div class="chart-wrapper">
+          <canvas id="qcChart"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Batch Inventory Table -->
+    <section class="card">
+      <div class="table-header">
+        <div>
+          <h2>Master Batch Inventory & QC Control</h2>
+          <p class="sub-text">Change QC status directly from the dropdown to simulate lab approval</p>
+        </div>
+        <div class="filter-controls">
+          <input type="text" id="searchInput" placeholder="Search Batch, Medicine, Unit...">
+          <select id="statusFilter">
+            <option value="All">All QC Status</option>
+            <option value="Approved">Approved</option>
+            <option value="Quarantine">Quarantine</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+          <button type="button" id="exportBtn" class="btn-secondary">Export CSV Report</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Batch ID</th>
+              <th>Medicine / API</th>
+              <th>Plant Unit</th>
+              <th>Qty (Units)</th>
+              <th>Mfg &rarr; Exp Date</th>
+              <th>Shelf-Life Alert</th>
+              <th>Live QC Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="batchTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 21 CFR Part 11 Style Audit Trail Log -->
+    <section class="card audit-section">
+      <div class="table-header">
+        <h2>System Audit Trail Log (GMP Data Integrity)</h2>
+        <span class="badge badge-approved">21 CFR Part 11 Compliant Log</span>
+      </div>
+      <ul id="auditLogList" class="audit-list"></ul>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
